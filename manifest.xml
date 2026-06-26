@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ClassPulse — PowerPoint 작업창(Task pane) 추가 기능 매니페스트.
+  진행자가 방을 만들고 질문을 공개/종료하는 우측 패널(/embed/host)을 엽니다.
+
+  이 매니페스트는 프로덕션(아래 주소)을 가리킵니다.
+  로컬 dev 테스트 시에만 https://classpulse-d5mq.onrender.com 을 https://localhost:3001 로 바꾸세요.
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>5560fdfd-905c-4f7f-9ed7-faf31f5e99ab</Id>
+  <Version>1.0.1.0</Version>
+  <ProviderName>ClassPulse</ProviderName>
+  <DefaultLocale>ko-KR</DefaultLocale>
+  <DisplayName DefaultValue="Pulse 진행자" />
+  <Description DefaultValue="수업과 발표용 실시간 참여 활동을 PowerPoint에서 진행합니다." />
+  <IconUrl DefaultValue="https://classpulse-d5mq.onrender.com/office-icons/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://classpulse-d5mq.onrender.com/office-icons/icon-80.png" />
+  <SupportUrl DefaultValue="https://classpulse-d5mq.onrender.com/" />
+
+  <AppDomains>
+    <AppDomain>https://classpulse-d5mq.onrender.com</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Presentation" />
+  </Hosts>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://classpulse-d5mq.onrender.com/embed/host" />
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title" />
+            <Description resid="GetStarted.Description" />
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl" />
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="ClassPulse.Group">
+                <Label resid="Group.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16" />
+                  <bt:Image size="32" resid="Icon.32" />
+                  <bt:Image size="80" resid="Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="ClassPulse.OpenHost">
+                  <Label resid="OpenHost.Label" />
+                  <Supertip>
+                    <Title resid="OpenHost.Label" />
+                    <Description resid="OpenHost.Tip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16" />
+                    <bt:Image size="32" resid="Icon.32" />
+                    <bt:Image size="80" resid="Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ClassPulseHostTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://classpulse-d5mq.onrender.com/office-icons/icon-16.png" />
+        <bt:Image id="Icon.32" DefaultValue="https://classpulse-d5mq.onrender.com/office-icons/icon-32.png" />
+        <bt:Image id="Icon.80" DefaultValue="https://classpulse-d5mq.onrender.com/office-icons/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://classpulse-d5mq.onrender.com/embed/host" />
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://classpulse-d5mq.onrender.com/" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Pulse" />
+        <bt:String id="OpenHost.Label" DefaultValue="진행자 패널" />
+        <bt:String id="GetStarted.Title" DefaultValue="Pulse 시작하기" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="OpenHost.Tip" DefaultValue="방을 만들고 질문을 공개·종료하는 진행자 패널을 엽니다." />
+        <bt:String id="GetStarted.Description" DefaultValue="홈 탭의 Pulse 버튼으로 진행자 패널을 여세요." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
